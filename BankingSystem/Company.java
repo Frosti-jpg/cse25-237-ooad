@@ -4,7 +4,8 @@ import java.util.ArrayList;
 
 
 public class Company extends Customer {
-    
+
+    private String companyId;
     private String companyName;
     private String companyType;
     private String companyPhysicalAddress;
@@ -13,6 +14,7 @@ public class Company extends Customer {
     private  double yearlyTurnover;
 
     public Company() {
+        companyId = "";
         companyName = "";
         companyType = "";
         companyPhysicalAddress = "";
@@ -23,7 +25,9 @@ public class Company extends Customer {
         shareholder = new ArrayList<>();
     }
 
-    public Company(String companyName, String companyType, String companyPhysicalAddress, int companyTelephone, int yearlyTurnover) {
+    public Company(String companyId, String companyName, String companyType, String companyPhysicalAddress, int companyTelephone, int yearlyTurnover, String password) {
+        super(password);
+        this.companyId = companyId;
         this.companyName = companyName;
         this.companyType =companyType;
         this.companyPhysicalAddress = companyPhysicalAddress;
@@ -35,6 +39,10 @@ public class Company extends Customer {
     }
 
     //setters
+
+    public void setCompanyId(String companyId) {
+        this.companyId = companyId;
+    }
 
     public void setCompanyName(String companyName) {
         this.companyName = companyName;
@@ -62,6 +70,10 @@ public class Company extends Customer {
     }
 
     //getters
+
+    public String getCompanyId() {
+        return companyId;
+    }
 
     public String getCompanyName() {
         return companyName;
@@ -93,6 +105,7 @@ public class Company extends Customer {
     public String getCustomerDetails() {
         return "PERSONAL DETAILS\n" +
                 "------------------------" +
+                "\nCompany Unique Identification Number: " + companyId +
                 "\nCompany Name: " + companyName +
                 "\nCompany Type: " + companyType +
                 "\nCompany Physical Address: " + companyPhysicalAddress +

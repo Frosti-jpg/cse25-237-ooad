@@ -41,7 +41,8 @@ public class Individual extends Customer {
         chequeAcc = null;
     }
 
-    public Individual(String idNumber, String forenames, String lastname, int year, int month, int day, String placeOfBirth, String nationality, char gender, String eyeColour, String phoneNumber, String postalAddress, String homeAddress) {
+    public Individual(String idNumber, String forenames, String lastname, int year, int month, int day, String placeOfBirth, String nationality, char gender, String eyeColour, String phoneNumber, String postalAddress, String homeAddress, String password) {
+        super(password);
         this.idNumber = idNumber;
         this.forenames = forenames;
         this.lastname = lastname;

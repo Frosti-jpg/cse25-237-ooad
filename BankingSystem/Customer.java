@@ -7,17 +7,30 @@ public abstract class Customer {
    private SavingsAcc savingsAcc;
    private InvestmentAcc investmentAcc;
    private ArrayList<TransactionHistory> transactionHistory;
+
+   private String password;
    
    public Customer() {
       savingsAcc = null;
       investmentAcc = null;
       transactionHistory = new ArrayList<>();
+
+      password = "";
    }
 
-   public Customer(SavingsAcc savingsAcc, InvestmentAcc investmentAcc) {
+   public Customer(String password) {
+      this.password = password;
+      savingsAcc = null;
+      investmentAcc = null;
+      transactionHistory = new ArrayList<>();
+   }
+
+   public Customer(SavingsAcc savingsAcc, InvestmentAcc investmentAcc, String password) {
       this.savingsAcc = savingsAcc;
       this.investmentAcc = investmentAcc;
       transactionHistory = new ArrayList<>();
+
+      this.password = password;
    }
 
 
@@ -31,6 +44,10 @@ public abstract class Customer {
       this.investmentAcc = investmentAcc;
    }
 
+   public void setPassword(String password) {
+      this.password = password;
+   }
+
 
    //getters
 
@@ -40,6 +57,10 @@ public abstract class Customer {
 
    public InvestmentAcc getInvestmentAcc() {
       return investmentAcc;
+   }
+
+   public String getPassword() {
+      return password;
    }
 
    public ArrayList<TransactionHistory> getTransactionHistory() {
