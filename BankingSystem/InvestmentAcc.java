@@ -2,7 +2,7 @@ package BankingSystem;
 
 import java.time.LocalDate;
 
-public class InvestmentAcc extends BankAcc {
+public class InvestmentAcc extends BankAcc implements Interest {
     
     private LocalDate interestLastCredited; //Stores the last date interest added to balance.
     private LocalDate interestNextCredited; //Stores the next date interest can be added to balance.
@@ -60,8 +60,9 @@ public class InvestmentAcc extends BankAcc {
     @Override 
     public void withdraw(double amount) {
         double currentBalance = getBalance();
+        LocalDate tempTodaysDate = LocalDate.now();
 
-        if (lastWithdrawDate.isBefore(nextWithdrawDate)) {
+        if (tempTodaysDate.isBefore(nextWithdrawDate)) {
             System.out.println("Error: Cannot withraw from this account until " + nextWithdrawDate);
             return;
         } else if (currentBalance < amount || amount <= 0) {
@@ -98,6 +99,7 @@ public class InvestmentAcc extends BankAcc {
 
     //Interfaces
     
+    @Override
     public void calculateMonthlyInterest() {  //Handles the accrual of the interest
         int daysCounter = 0;
         LocalDate tempLastAccural = lastAccrualDate;
@@ -130,6 +132,7 @@ public class InvestmentAcc extends BankAcc {
     }
 
 
+    @Override
     public void creditInterest() {  //Handles adding the accumulated interest value to the balance.
         LocalDate tempTodaysDate = LocalDate.now();
 

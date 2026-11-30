@@ -251,16 +251,19 @@ public class Individual extends Customer {
    }
 
 
-   public void openChequeAcc(String accountNo, String branch) {
-      if (chequeAcc == null) {
-         this.chequeAcc = new ChequeAcc(accountNo, branch, this);
-         return;
-      } else {
-        System.out.println("Error: Account already exists.");
-         return;
-      }
-      
-   }
+    public void openChequeAcc(String accountNo, String branch) {
+        if (getEmployment() == null) {
+            System.out.println("Error: You must be employed to open this account.");
+        }
+        if (chequeAcc == null) {
+            this.chequeAcc = new ChequeAcc(accountNo, branch, this);
+            return;
+        } else {
+            System.out.println("Error: Account already exists.");
+            return;
+        }
+
+    }
 
     public void addNextOfKin(int idNumber, String forenames, String lastname, LocalDate dateOfBirth, char gender, int phoneNumber, String postalAddress, String homeAddress, String relationship) {
         this.nextOfKin.add(new NextOfKin(idNumber, forenames, lastname, dateOfBirth, gender, phoneNumber, postalAddress, homeAddress, relationship));

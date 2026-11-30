@@ -84,8 +84,11 @@ public abstract class Customer {
       }
    }
 
-   public void openInvestmentAcc(String accountNo, String branch) {
-      if (investmentAcc == null) {
+   public void openInvestmentAcc(String accountNo, String branch, double amount) {
+      if (amount < 500.00) {
+         System.out.println("Error: You must deposit atleast BWP500 to activate this Account.");
+         return;
+      } else if (investmentAcc == null) {
          this.investmentAcc = new InvestmentAcc(accountNo, branch, this);
          return;
       } else {

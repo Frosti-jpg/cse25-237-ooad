@@ -70,13 +70,14 @@ public class ChequeAcc extends BankAcc {
     double currentBalance = super.getBalance();  //retrives balance
     double percentageFee = amount * withdrawalFeePercent;  //calculates 1% of withdrawl amount
     LocalDate nextTransactctionSumReset = lastTransactionSumReset.plusMonths(1);
+    LocalDate tempTodaysDate = LocalDate.now();
 
     if (monthlyTransactionSum + amount > transactionLimit) {
-      if (lastTransactionSumReset.isBefore(nextTransactctionSumReset)) {
+      if (tempTodaysDate.isBefore(nextTransactctionSumReset)) {
         System.out.println("Error: Monthly Transaction limit exceeded, try again after " + nextTransactctionSumReset);
         return;
       } else {
-        lastTransactionSumReset = LocalDate.now(); //The limitation being here, if I look at it that way, is it will reset even i fbalance is insufficient, it's a pre check.
+        lastTransactionSumReset = tempTodaysDate; //The limitation being here, if I look at it that way, is it will reset even i fbalance is insufficient, it's a pre check.
       }
     }
 
@@ -104,13 +105,14 @@ public class ChequeAcc extends BankAcc {
   public void deposit(double amount) {
     double currentBalance = getBalance();
     LocalDate nextTransactctionSumReset = lastTransactionSumReset.plusMonths(1);
+    LocalDate tempTodaysDate = LocalDate.now();
 
     if (monthlyTransactionSum + amount > transactionLimit) {
-      if (lastTransactionSumReset.isBefore(nextTransactctionSumReset)) {
+      if (tempTodaysDate.isBefore(nextTransactctionSumReset)) {
         System.out.println("Error: Monthly Transaction limit exceeded, try again after " + nextTransactctionSumReset);
         return;
       } else {
-        lastTransactionSumReset = LocalDate.now(); //The limitation being here, if I look at it that way, is it will reset even i fbalance is insufficient, it's a pre check.
+        lastTransactionSumReset = tempTodaysDate; //The limitation being here, if I look at it that way, is it will reset even i fbalance is insufficient, it's a pre check.
       }
     }
 
@@ -133,14 +135,15 @@ public class ChequeAcc extends BankAcc {
   public void Transfer(double amount, Individual individual) {
     double currentBalance = super.getBalance();
     LocalDate nextTransactctionSumReset = lastTransactionSumReset.plusMonths(1);
+    LocalDate tempTodaysDate = LocalDate.now();
 
 
     if (monthlyTransactionSum + amount > transactionLimit) {  //Checks that we have not exceeded the monthly limit
-      if (lastTransactionSumReset.isBefore(nextTransactctionSumReset)) {  //Resets limit when it is time.
+      if (tempTodaysDate.isBefore(nextTransactctionSumReset)) {  //Resets limit when it is time.
         System.out.println("Error: Monthly Transaction limit exceeded, try a smaller amount or try again after " + nextTransactctionSumReset);
         return;
       } else {
-        lastTransactionSumReset = LocalDate.now(); //The limitation being here, if I look at it that way, is it will reset even i fbalance is insufficient, it's a pre check.
+        lastTransactionSumReset = tempTodaysDate; //The limitation being here, if I look at it that way, is it will reset even i fbalance is insufficient, it's a pre check.
       }
     }
 

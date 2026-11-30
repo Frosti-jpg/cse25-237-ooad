@@ -4,11 +4,11 @@ import java.time.LocalDate;
 
 public class Employment {
     
-    public String companyName;
-    public String companyAddress;
-    public double yearlySalary;
-    public String position;
-    public LocalDate employmentDate;
+    private String companyName;
+    private String companyAddress;
+    private double yearlySalary;
+    private String position;
+    private  LocalDate employmentDate;
 
     public Employment() {
         companyName = "";
