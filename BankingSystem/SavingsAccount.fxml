@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="SaingsAccPage" prefHeight="796.0" prefWidth="556.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Label text="Apple™ Bank System" textFill="#070809">
+                     <font>
+                        <Font name="System Bold" size="32.0" />
+                     </font>
+                  </Label>
+                  <Label text="Savings Account">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <Separator prefWidth="200.0" />
+            <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Button fx:id="ViewSavingsBalanceButton" mnemonicParsing="false" onAction="#handleViewSavingsAccBalance" text="View Balance" />
+                  <Button fx:id="ViewSavingsReportButton" mnemonicParsing="false" onAction="#handleViewSavingsAccAccountReport" text="View Account Report" />
+                  <Button fx:id="ViewSavingsTransactionHistoryButton" mnemonicParsing="false" onAction="#handleViewSavingsAccTransactionHistory" text="View Account Transaction History" />
+               </children>
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+            </HBox>
+            <Separator layoutX="25.0" layoutY="194.0" prefWidth="200.0" />
+            <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="25.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Label text="Transact">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+            </VBox>
+            <HBox layoutX="25.0" layoutY="208.0" prefHeight="25.6" prefWidth="200.0">
+               <children>
+                  <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Amount:">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <TextField fx:id="SavingsAmountTextField" alignment="CENTER" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="25.6" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Button fx:id="SavingsAccDepositButton" mnemonicParsing="false" onAction="#handleDepositSavingsAcc" text="Deposit" />
+                  <Separator orientation="VERTICAL" prefHeight="200.0" />
+                  <Button fx:id="SavingsAccWithdrawButton" mnemonicParsing="false" onAction="#handleWithdrawSavingsAcc" text="Withdraw" />
+               </children>
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="194.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Label text="Interest Controls">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+            </VBox>
+            <HBox alignment="CENTER" layoutX="25.0" layoutY="133.0" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Button fx:id="SavingsAccCalculateInterestButton" mnemonicParsing="false" onAction="#handleSavingsAccMonthlyInterest" text="Calculate Monthly Interest" />
+                  <Button fx:id="SavingsAccCreditInterestButton" mnemonicParsing="false" onAction="#handleSavingsAccCreditInterest" text="Credit Interest" />
+               </children>
+               <padding>
+                  <Insets bottom="20.0" />
+               </padding>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <TextArea fx:id="resultArea3" editable="false" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

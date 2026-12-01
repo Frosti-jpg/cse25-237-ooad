@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="ChequeAccPage" prefHeight="796.0" prefWidth="556.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Label text="Apple™ Bank System" textFill="#070809">
+                     <font>
+                        <Font name="System Bold" size="32.0" />
+                     </font>
+                  </Label>
+                  <Label text="Cheque Account">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <Separator prefWidth="200.0" />
+            <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Button fx:id="ViewChequeAccBalanceButton" mnemonicParsing="false" onAction="#handleChequeAccViewBalanace" text="View Balance" />
+                  <Separator orientation="VERTICAL" prefHeight="200.0" />
+                  <Button fx:id="ViewChequeAccReport" mnemonicParsing="false" onAction="#handleViewChequeAccReport" text="View Account Report" />
+                  <Separator orientation="VERTICAL" prefHeight="200.0" />
+                  <Button fx:id="ViewChequeAccTransactionHistory" mnemonicParsing="false" onAction="#handleChequeAccTransactionHistory" text="View All Transaction History" />
+               </children>
+               <padding>
+                  <Insets bottom="20.0" top="20.0" />
+               </padding>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="25.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Label text="Transact">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+            </VBox>
+            <HBox prefHeight="25.6" prefWidth="200.0">
+               <children>
+                  <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Recipient Account Number:">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <TextField fx:id="ChequeAccNumberTextField" alignment="CENTER" promptText="ONLY FOR USE WHEN MAKING A TRANSFER" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox layoutX="25.0" layoutY="208.0" prefHeight="25.6" prefWidth="200.0">
+               <children>
+                  <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Amount:">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <TextField fx:id="ChequeAccAmountTextField" alignment="CENTER" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="25.6" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Button fx:id="DepositChequeAccButton" mnemonicParsing="false" onAction="#handleChequeAccDeposit" text="Deposit" />
+                  <Separator orientation="VERTICAL" prefHeight="200.0" />
+                  <Button fx:id="WithdrawChequeAccButton" mnemonicParsing="false" onAction="#handleChequeAccButton" text="Withdraw" />
+                  <Separator orientation="VERTICAL" prefHeight="200.0" />
+                  <Button fx:id="TransferChequeAccButton" mnemonicParsing="false" onAction="#handleChequeAccTransfer" text="Transfer" />
+               </children>
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="223.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Label text="Transaction Limit">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <HBox prefHeight="25.6" prefWidth="200.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Monthly Limit:">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <TextField fx:id="ChequeAccMonthlyLimitTextField" alignment="CENTER" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+            </VBox>
+            <HBox alignment="CENTER" prefHeight="26.5" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Button fx:id="MonthlyLimitChequeAccButton" mnemonicParsing="false" onAction="#handleUpdateChequeAccMonthlyLimit" text="Update Limit" />
+                  <Separator orientation="VERTICAL" prefHeight="200.0" />
+                  <Button fx:id="CheckLimitChequeAccButton" mnemonicParsing="false" onAction="#handleCheckLimitChequeAcc" text="Check Limit" />
+               </children>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <TextArea fx:id="resultArea2" editable="false" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

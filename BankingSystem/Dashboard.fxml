@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="Dashboard" prefHeight="796.0" prefWidth="556.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Label text="Apple™ Bank System" textFill="#070809">
+                     <font>
+                        <Font name="System Bold" size="32.0" />
+                     </font>
+                  </Label>
+                  <Label text="Welcome back!">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <Separator prefWidth="200.0" />
+            <Label text="Personal Information">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Button fx:id="ViewCustomerDetailsButton" mnemonicParsing="false" onAction="#handleViewCustomerDetails" text="View Customer Details" />
+                  <Button fx:id="EditCustomerDetailsButton" mnemonicParsing="false" onAction="#handleEditCustomerDetails" text="Edit Customer Details" />
+               </children>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <Label layoutX="25.0" layoutY="120.0" text="Banking Options">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER" layoutX="25.0" layoutY="150.0" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Button fx:id="ChequeAccountButton" mnemonicParsing="false" onAction="#handleChequeAcc" text="Cheque Account" />
+                  <Button fx:id="SavingsAccountButton" mnemonicParsing="false" onAction="#handleSavingsAcc" text="Savings Account" />
+                  <Button fx:id="InvestmentAccountButton" mnemonicParsing="false" onAction="#handleInvestmentAcc" text="Investment Account" />
+               </children>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <Label layoutX="25.0" layoutY="258.0" text="Banking Options">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER" layoutX="25.0" layoutY="301.0" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Button fx:id="OpenChequeAccountButton" mnemonicParsing="false" onAction="#handleOpenChequeAcc" text="Open a Cheque Account" />
+                  <Button fx:id="OpenSavingsAccountButton" mnemonicParsing="false" onAction="#handleOpenSavingsAcc" text="Open a Savings Account" />
+                  <Button fx:id="OpenInvestmentAccountButton" mnemonicParsing="false" onAction="#handleOpenInvestmentAcc" text="Open an Investment Account" />
+               </children>
+            </HBox>
+            <HBox prefHeight="25.6" prefWidth="200.0">
+               <children>
+                  <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Amount to Deposit:">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <TextField fx:id="InvestmentAccAmountTextField" alignment="CENTER" promptText="ONLY FOR INVESTMENT ACCOUNT OPENING" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <Label layoutX="25.0" layoutY="120.0" text="Account Options">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER" layoutX="25.0" layoutY="150.0" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+               <children>
+                  <Button fx:id="ViewAllTransactionHistoryButton" mnemonicParsing="false" onAction="#handleViewAllTransactionHistory" text="View All Transaction History" />
+               </children>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <TextArea fx:id="resultArea" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
