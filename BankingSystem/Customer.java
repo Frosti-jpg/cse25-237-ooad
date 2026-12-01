@@ -90,6 +90,7 @@ public abstract class Customer {
          return;
       } else if (investmentAcc == null) {
          this.investmentAcc = new InvestmentAcc(accountNo, branch, this);
+         this.investmentAcc.deposit(amount);
          return;
       } else {
          System.out.println("Error: Account already exists.");

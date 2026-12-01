@@ -1,0 +1,1457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="796.0" prefWidth="556.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <AnchorPane fx:id="LoginPage" prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0">
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Apple™ Bank System" textFill="#070809">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                        <Label text="Welcome back!">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <GridPane vgap="10.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <Label text="Identification Number:">
+                           <GridPane.margin>
+                              <Insets />
+                           </GridPane.margin>
+                        </Label>
+                        <Label text="Password:" GridPane.rowIndex="1" />
+                        <TextField fx:id="IDField" GridPane.columnIndex="1" />
+                        <TextField fx:id="PasswordField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </GridPane>
+                  <HBox alignment="CENTER" prefHeight="27.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="LoginButton" mnemonicParsing="false" onAction="#handleLogin" prefHeight="26.0" prefWidth="90.0" text="Login" />
+                     </children>
+                  </HBox>
+                  <VBox alignment="TOP_CENTER" prefHeight="24.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Not a member yet?">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER" layoutX="25.0" layoutY="184.0" prefHeight="27.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="RegisterButton" mnemonicParsing="false" onAction="#handleRegister" prefHeight="26.0" prefWidth="90.0" text="Register" />
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+            </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="CustomerTypePage" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <VBox fx:id="RegisterSetUpPage" prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="46.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Apple™ Bank System">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                        <Label text="Let's get you set up!">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="12.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label contentDisplay="RIGHT" text="Is this account for Personal use or for Company use?">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Button fx:id="IndividualCustomer" mnemonicParsing="false" onAction="#handleRegisterIndividual" prefHeight="31.0" prefWidth="150.0" text="Individual" />
+                        <Button fx:id="CompanyCustomerButton" mnemonicParsing="false" onAction="#handleRegisterCompany" prefHeight="31.0" prefWidth="150.0" text="Company" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="526.0">
+                     <children>
+                        <Button fx:id="CancelButtonSetUp" mnemonicParsing="false" onAction="#handleCancelSetUp" prefHeight="26.0" prefWidth="90.0" text="Cancel" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="IndividualCustomerRegistrationPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="46.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Apple™ Bank System">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                        <Label text="Individual Customer">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <StackPane prefHeight="150.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <AnchorPane fx:id="IndividualIDPage" prefHeight="200.0" prefWidth="200.0">
+                           <children>
+                              <VBox prefHeight="727.2" prefWidth="526.4" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <Label text="Identify Details">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <Label text="Identification Number:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <TextField fx:id="IndividualID" GridPane.columnIndex="1" />
+                                          <Label text="Forenames:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <TextField fx:id="IndividualForenames" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="IndividualLastname" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <Label text="Lastname:" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                       </children>
+                                    </GridPane>
+                                    <HBox prefHeight="27.0" prefWidth="526.0">
+                                       <children>
+                                          <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label alignment="CENTER" text="Date Of Birth:">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font></Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <DatePicker fx:id="IndividualDateOfBirth" prefHeight="26.0" prefWidth="262.0" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <TextField fx:id="IndividualPlaceOfBirth" GridPane.columnIndex="1" />
+                                          <TextField fx:id="IndividualNationality" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <Label text="Place Of Birth:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Nationality:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                       </children>
+                                    </GridPane>
+                                    <HBox prefHeight="20.0" prefWidth="526.0">
+                                       <children>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Gender:">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font></Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <RadioButton fx:id="IndividualMaleRadio" mnemonicParsing="false" text="Male">
+                                                   <toggleGroup>
+                                                      <ToggleGroup fx:id="gender" />
+                                                   </toggleGroup>
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                </RadioButton>
+                                                <RadioButton fx:id="IndividualFemaleRadio" mnemonicParsing="false" text="Female" toggleGroup="$gender">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font></RadioButton>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <TextField fx:id="IndividualEyeColour" GridPane.columnIndex="1" />
+                                          <TextField fx:id="IndividualPhoneNumber" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="IndividualPostalAddress" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <TextField fx:id="IndividualHomeAddress" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                          <Label text="Eye Colour:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Phone Number:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Postal Address:" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Home Address:" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                       </children>
+                                    </GridPane>
+                                    <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="526.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Button fx:id="NextIndividualIDButton" mnemonicParsing="false" onAction="#handleIndividualIdentityDetails" prefHeight="26.0" prefWidth="158.0" text="Next - Next Of Kin Details" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="IndividualNOKPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+                           <children>
+                              <VBox prefHeight="727.2" prefWidth="525.6" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <Label text="Next of Kin Details">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <TextField fx:id="IndividualNOKID" GridPane.columnIndex="1" />
+                                          <TextField fx:id="IndividualNOKForenames" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="IndividualNOKLastname" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <Label text="Identification Number:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Forenames:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Lastname" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                       </children>
+                                    </GridPane>
+                                    <HBox prefHeight="26.0" prefWidth="526.0">
+                                       <children>
+                                          <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Date of Birth">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font></Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <DatePicker fx:id="IndividualNOKDateOfBirth" prefHeight="26.0" prefWidth="262.0" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="42.0" prefWidth="526.0">
+                                       <children>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Gender:">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <RadioButton fx:id="IndividualNOKMaleRadio" mnemonicParsing="false" text="Male">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                   <toggleGroup>
+                                                      <ToggleGroup fx:id="gender1" />
+                                                   </toggleGroup>
+                                                </RadioButton>
+                                                <RadioButton fx:id="IndividualNOKFemaleRadio" mnemonicParsing="false" text="Female" toggleGroup="$gender1">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                </RadioButton>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <Label text="Phone Number:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Postal Address:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Home Address:" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Relationship:" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <TextField fx:id="IndividualNOKPhoneNumber" GridPane.columnIndex="1" />
+                                          <TextField fx:id="IndividualNOKPostalAddress" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="IndividualNOKHomeAddress" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <TextField fx:id="IndividualNOKRelationship" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                       </children>
+                                    </GridPane>
+                                    <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+                                       <children>
+                                          <Button fx:id="ConfirmIndividualNOKButton" mnemonicParsing="false" onAction="#handleIndividualNOKConfirm" prefHeight="26.0" prefWidth="120.0" text="Confirm" />
+                                       </children>
+                                    </HBox>
+                                    <Label text="Disclaimer: Pressing confirm will save the details you have added and clear the fields so you can add new details. Press Next once you are done." textFill="#ff4545" wrapText="true">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Button fx:id="NextIndividualNOKButton" mnemonicParsing="false" onAction="#handleNextIndividualNOK" text="Next - Employment Details" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="IndividualEmploymentPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+                           <children>
+                              <VBox prefHeight="727.2" prefWidth="525.6" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <Label text="Employment Details">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <Label text="Company Name:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Company Address:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Annual Salary:" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Job Position:" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Date of Employment:" GridPane.rowIndex="4">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <TextField fx:id="IndividualEmploymentCompanyName" GridPane.columnIndex="1" />
+                                          <TextField fx:id="IndividualEmploymentCompanyAddress" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="IndividualEmploymentAnnualSalary" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <TextField fx:id="IndividualEmploymentPosition" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                          <DatePicker fx:id="IndividualEmploymentDate" prefHeight="26.0" prefWidth="267.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                       </children>
+                                    </GridPane>
+                                    <Label text="Additional Sources of Income">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                       <padding>
+                                          <Insets top="24.0" />
+                                       </padding>
+                                    </Label>
+                                    <GridPane>
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <TextField GridPane.columnIndex="1" />
+                                          <Label text="Additional Income Source:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                       </children>
+                                    </GridPane>
+                                    <Label text="Disclamer: Clicking confirm will save and clear the field so you can add any other additional sources." textFill="#ff4545" wrapText="true">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+                                       <children>
+                                          <Button fx:id="IndividualASIConfirmButton" alignment="CENTER" mnemonicParsing="false" onAction="#handleIndividualASI" prefHeight="26.0" prefWidth="120.0" text="Confirm" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Button fx:id="IndividualEmploymentButton" mnemonicParsing="false" onAction="#handleIndividualEmployment" prefHeight="26.0" prefWidth="100.0" text="Final step" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="IndividualPasswordRegistrationPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+                           <children>
+                              <VBox layoutX="121.0" layoutY="90.0" prefHeight="727.2" prefWidth="525.6" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <Label text="Create a Password">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Create a strong password, the bank will never ask for it!">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font></Label>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <Label text="Enter Password:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Confirnm Password:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <PasswordField fx:id="IndividualPassword" GridPane.columnIndex="1" />
+                                          <PasswordField fx:id="IndividualPasswordConfirmation" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                       </children>
+                                    </GridPane>
+                                    <Label text="Disclamer: By pressing continue, you agree to report any suspicious activity on this account to the bank. Any password reset requests should be directed to the customer support. You have read and understood all our Terms and Conditions." textFill="#ff4545" wrapText="true">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <VBox alignment="BOTTOM_RIGHT" prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Button fx:id="IndividualPasswordContinueButton" mnemonicParsing="false" onAction="#handleIndividualPasswordRegistration" text="Continue" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </StackPane>
+               </children>
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+            </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="CompanyCustomerRegistration" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="46.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Apple™ Bank System">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                        <Label text="Register Company">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <StackPane prefHeight="150.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <AnchorPane fx:id="CompanyInformationPage" prefHeight="200.0" prefWidth="200.0">
+                           <children>
+                              <VBox prefHeight="200.0" prefWidth="525.6" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <Label text="Company Information">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <Label text="Company Name:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Company Type:" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Company Physical Address:" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Company Telephone:" GridPane.rowIndex="4">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Company Yearly Turnover:" GridPane.rowIndex="5">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <TextField fx:id="CompanyName" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="CompanyType" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <TextField fx:id="CompanyPhysicalAddress" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                          <TextField fx:id="CompanyTelephone" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                          <TextField fx:id="CompanyYearlyTurnover" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                          <Label text="Unique Identification Number:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="CompanyUIN" GridPane.columnIndex="1" />
+                                       </children>
+                                    </GridPane>
+                                    <VBox alignment="BOTTOM_RIGHT" prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Button fx:id="CompanyInformationNextButton" mnemonicParsing="false" onAction="#handleCompanyInformationNext" text="Next - Shareholder Details" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="CompanyShareholderPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+                           <children>
+                              <VBox prefHeight="728.0" prefWidth="525.6" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <Label text="Shareholder Information">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <Label text="Identification Number:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Forenames:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Lastname:" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <TextField fx:id="CompanyShareholderID" GridPane.columnIndex="1" />
+                                          <TextField fx:id="CompanyShareholderForenames" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="CompanyShareholderLastname" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                       </children>
+                                    </GridPane>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="526.0">
+                                       <children>
+                                          <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Date of Birth:">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font></Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <DatePicker fx:id="CompanyShareholderDateOfBirth" prefHeight="26.0" prefWidth="262.0" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <GridPane vgap="10.0">
+                                      <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                      </columnConstraints>
+                                      <rowConstraints>
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                      </rowConstraints>
+                                       <children>
+                                          <Label text="Place of Birth:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Nationality:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <TextField fx:id="CompanyShareholderPlaceOfBirth" GridPane.columnIndex="1" />
+                                          <TextField fx:id="CompanyShareholderNationality" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                       </children>
+                                    </GridPane>
+                                    <HBox prefHeight="20.0" prefWidth="526.0">
+                                       <children>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Gender:">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font></Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <RadioButton fx:id="CompanyShareholderMaleRadio" mnemonicParsing="false" text="Male" toggleGroup="$gender1">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font></RadioButton>
+                                                <RadioButton fx:id="CompanyShareholderFemaleRadio" mnemonicParsing="false" text="Female" toggleGroup="$gender1">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font></RadioButton>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <GridPane vgap="10.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <TextField fx:id="CompanyShareholderEyeColour" GridPane.columnIndex="1" />
+                                          <TextField fx:id="CompanyShareholderPhoneNumber" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="CompanyShareholderPostalAddress" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <TextField fx:id="CompanyShareholderHomeAddress" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                          <Label text="Eye Colour:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Phone Number:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Postal Address:" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Home Address:" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                       </children>
+                                    </GridPane>
+                                    <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="526.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Button fx:id="CompanyShareholderNextButton" mnemonicParsing="false" onAction="#handleCompanyShareholderNext" prefHeight="26.0" prefWidth="158.0" text="Next - Next Of Kin Details" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="CompanyShareholderNOKPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+                           <children>
+                              <VBox prefHeight="727.2" prefWidth="525.6" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <Label text="Next of Kin Details">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <GridPane vgap="10.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <TextField fx:id="CompanyShareholderNOKID" GridPane.columnIndex="1" />
+                                          <TextField fx:id="CompanyShareholderNOKForenames" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="CompanyShareholderNOKLastname" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <Label text="Identification Number:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Forenames:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Lastname" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </GridPane>
+                                    <HBox prefHeight="26.0" prefWidth="526.0">
+                                       <children>
+                                          <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Date of Birth">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <DatePicker fx:id="CompanyShareholderNOKDateOfBirth" prefHeight="26.0" prefWidth="262.0" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="42.0" prefWidth="526.0">
+                                       <children>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Gender:">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <RadioButton fx:id="CompanyShareholderNOKMaleRadio" mnemonicParsing="false" text="Male">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                   <toggleGroup>
+                                                      <ToggleGroup fx:id="gender11" />
+                                                   </toggleGroup>
+                                                </RadioButton>
+                                                <RadioButton fx:id="CompanyShareholderNOKFemaleRadio" mnemonicParsing="false" text="Female" toggleGroup="$gender11">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                </RadioButton>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <GridPane vgap="10.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Label text="Phone Number:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Postal Address:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Home Address:" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Relationship:" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="CompanyShareholderNOKPhoneNumber" GridPane.columnIndex="1" />
+                                          <TextField fx:id="CompanyShareholderNOKPostalAddress" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="CompanyShareholderNOKHomeAddress" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <TextField fx:id="CompanyShareholderNOKRelationship" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                       </children>
+                                    </GridPane>
+                                    <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+                                       <children>
+                                          <Button fx:id="ConfirmCompanyShareholderNOKButton" mnemonicParsing="false" onAction="#handleCompanyNOKConfirm" prefHeight="26.0" prefWidth="120.0" text="Confirm" />
+                                       </children>
+                                    </HBox>
+                                    <Label text="Disclaimer: Pressing confirm will save the details you have added and clear the fields so you can add new details. Press Next once you are done." textFill="#ff4545" wrapText="true">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Button fx:id="NextCompanyNOKButton" mnemonicParsing="false" onAction="#handleCompanyShareholderNOKNext" text="Next - Employment Details" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="CompanyAddShareholderPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+                           <children>
+                              <VBox prefHeight="727.2" prefWidth="525.6" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Label text="Do you want to add another shareholder?">
+                                             <font>
+                                                <Font size="16.0" />
+                                             </font>
+                                          </Label>
+                                          <Button fx:id="CompanyAddShareholderYesButton" mnemonicParsing="false" onAction="#handleCompanyAddShareholder" prefHeight="31.0" prefWidth="150.0" text="Yes" />
+                                          <Button fx:id="CompanyNoAddShareholderButton" mnemonicParsing="false" onAction="#handleCompanyNoAddShareholder" prefHeight="31.0" prefWidth="150.0" text="No, continue" />
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="40.0" />
+                                       </padding>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="CompanyPasswordRegistrationPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+                           <children>
+                              <VBox layoutX="121.0" layoutY="90.0" prefHeight="727.2" prefWidth="525.6" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <Label text="Create a Password">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Create a strong password, the bank will never ask for it!">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font></Label>
+                                    <GridPane vgap="10.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Label text="Enter Password:">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <Label text="Confirm Password:" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font></Label>
+                                          <PasswordField fx:id="CompanyPassword" GridPane.columnIndex="1" />
+                                          <PasswordField fx:id="CompanyPasswordConfirmation" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                       </children>
+                                    </GridPane>
+                                    <Label text="Disclamer: By pressing continue, you agree to report any suspicious activity on this account to the bank. Any password reset requests should be directed to the customer support. You have read and understood all our Terms and Conditions." textFill="#ff4545" wrapText="true">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Label>
+                                    <VBox alignment="BOTTOM_RIGHT" prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <Button fx:id="CompanyPasswordContinueButton" mnemonicParsing="false" onAction="#handleCompanyPasswordRegistration" text="Continue" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </StackPane>
+               </children>
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+            </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="MainPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Apple™ Bank System" textFill="#070809">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                        <Label text="Welcome back!">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Separator prefWidth="200.0" />
+                  <Label text="Personal Information">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="80.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="ViewCustomerDetailsButton" mnemonicParsing="false" onAction="#handleViewCustomerDetails" text="View Customer Details" />
+                        <Button fx:id="EditCustomerDetailsButton" mnemonicParsing="false" onAction="#handleEditCustomerDetails" text="Edit Customer Details" />
+                     </children>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <Label layoutX="25.0" layoutY="120.0" text="Banking Options">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER" layoutX="25.0" layoutY="150.0" prefHeight="80.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="ChequeAccountButton" mnemonicParsing="false" onAction="#handleChequeAcc" text="Cheque Account" />
+                        <Button fx:id="SavingsAccountButton" mnemonicParsing="false" onAction="#handleSavingsAcc" text="Savings Account" />
+                        <Button fx:id="InvestmentAccountButton" mnemonicParsing="false" onAction="#handleInvestmentAcc" text="Investment Account" />
+                     </children>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <Label layoutX="25.0" layoutY="258.0" text="Banking Options">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER" layoutX="25.0" layoutY="301.0" prefHeight="80.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="OpenChequeAccountButton" mnemonicParsing="false" onAction="#handleOpenChequeAcc" text="Open a Cheque Account" />
+                        <Button fx:id="OpenSavingsAccountButton" mnemonicParsing="false" onAction="#handleOpenSavingsAcc" text="Open a Savings Account" />
+                        <Button fx:id="OpenInvestmentAccountButton" mnemonicParsing="false" onAction="#handleOpenInvestmentAcc" text="Open an Investment Account" />
+                     </children>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <Label layoutX="25.0" layoutY="120.0" text="Account Options">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER" layoutX="25.0" layoutY="150.0" prefHeight="80.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="AllTransactionHistoryButton" mnemonicParsing="false" onAction="#handleViewAllTransactionHistory" text="View All Transaction History" />
+                     </children>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <TextArea fx:id="resultArea" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="ChequeAccPage" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Apple™ Bank System" textFill="#070809">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                        <Label text="Cheque Account">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Separator prefWidth="200.0" />
+                  <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="ViewChequeAccBalanceButton" mnemonicParsing="false" onAction="#handleChequeAccViewBalanace" text="View Balance" />
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Button fx:id="ViewChequeAccReport" mnemonicParsing="false" onAction="#handleViewChequeAccReport" text="View Account Report" />
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Button fx:id="ViewChequeAccTransactionHistory" mnemonicParsing="false" onAction="#handleChequeAccTransactionHistory" text="View All Transaction History" />
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" top="20.0" />
+                     </padding>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="25.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Transact">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" />
+                     </padding>
+                  </VBox>
+                  <HBox prefHeight="25.6" prefWidth="200.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Recipient Account Number:">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <TextField fx:id="ChequeAccNumberTextField" alignment="CENTER" promptText="ONLY FOR USE WHEN MAKING A TRANSFER" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="25.0" layoutY="208.0" prefHeight="25.6" prefWidth="200.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Amount:">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <TextField fx:id="ChequeAccAmountTextField" alignment="CENTER" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="25.6" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="DepositChequeAccButton" mnemonicParsing="false" onAction="#handleChequeAccDeposit" text="Deposit" />
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Button fx:id="WithdrawChequeAccButton" mnemonicParsing="false" onAction="#handleChequeAccButton" text="Withdraw" />
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Button fx:id="TransferChequeAccButton" mnemonicParsing="false" onAction="#handleChequeAccTransfer" text="Transfer" />
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="223.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Transaction Limit">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <HBox prefHeight="25.6" prefWidth="200.0">
+                           <children>
+                              <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Monthly Limit:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <TextField fx:id="ChequeAccMonthlyLimitTextField" alignment="CENTER" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" />
+                     </padding>
+                  </VBox>
+                  <HBox alignment="CENTER" prefHeight="26.5" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="MonthlyLimitChequeAccButton" mnemonicParsing="false" onAction="#handleUpdateChequeAccMonthlyLimit" text="Update Limit" />
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Button fx:id="CheckLimitChequeAccButton" mnemonicParsing="false" onAction="#handleCheckLimitChequeAcc" text="Check Limit" />
+                     </children>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <TextArea fx:id="resultArea2" editable="false" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="SaingsAccPage" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Apple™ Bank System" textFill="#070809">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                        <Label text="Savings Account">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Separator prefWidth="200.0" />
+                  <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="ViewSavingsBalanceButton" mnemonicParsing="false" onAction="#handleViewSavingsAccBalance" text="View Balance" />
+                        <Button fx:id="ViewSavingsReportButton" mnemonicParsing="false" onAction="#handleViewSavingsAccAccountReport" text="View Account Report" />
+                        <Button fx:id="ViewSavingsTransactionHistoryButton" mnemonicParsing="false" onAction="#handleViewSavingsAccTransactionHistory" text="View Account Transaction History" />
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </HBox>
+                  <Separator layoutX="25.0" layoutY="194.0" prefWidth="200.0" />
+                  <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="25.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Transact">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" />
+                     </padding>
+                  </VBox>
+                  <HBox layoutX="25.0" layoutY="208.0" prefHeight="25.6" prefWidth="200.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Amount:">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <TextField fx:id="SavingsAmountTextField" alignment="CENTER" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="25.6" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="SavingsAccDepositButton" mnemonicParsing="false" onAction="#handleDepositSavingsAcc" text="Deposit" />
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Button fx:id="SavingsAccWithdrawButton" mnemonicParsing="false" onAction="#handleWithdrawSavingsAcc" text="Withdraw" />
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="194.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Interest Controls">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" />
+                     </padding>
+                  </VBox>
+                  <HBox alignment="CENTER" layoutX="25.0" layoutY="133.0" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="SavingsAccCalculateInterestButton" mnemonicParsing="false" onAction="#handleSavingsAccMonthlyInterest" text="Calculate Monthly Interest" />
+                        <Button fx:id="SavingsAccCreditInterestButton" mnemonicParsing="false" onAction="#handleSavingsAccCreditInterest" text="Credit Interest" />
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" />
+                     </padding>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <TextArea fx:id="resultArea3" editable="false" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="InvestmentAccPage" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0" visible="false">
+         <children>
+            <VBox prefHeight="796.0" prefWidth="556.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Apple™ Bank System" textFill="#070809">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                        <Label text="Investment Account">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Separator prefWidth="200.0" />
+                  <HBox alignment="CENTER" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="ViewInvestmentAccBalanceButton" mnemonicParsing="false" onAction="#handleViewInvestmentAccBalance" text="View Balance" />
+                        <Button fx:id="ViewInvestmentAccAccountReportButton" mnemonicParsing="false" onAction="#handleViewInvestmentAccReport" text="View Account Report" />
+                        <Button fx:id="ViewInvestmentAccTransactionHistoryButton" mnemonicParsing="false" onAction="#handleViewInvestmentAccTransactionHistory" text="View Account Transaction History" />
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="25.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Transact">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" />
+                     </padding>
+                  </VBox>
+                  <HBox layoutX="25.0" layoutY="208.0" prefHeight="25.6" prefWidth="200.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Amount:">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <TextField fx:id="InvestmentAccAmontTextField" alignment="CENTER" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="25.6" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="DepositInvetmentAccButton" mnemonicParsing="false" onAction="#handleInvestmentAccDeposit" text="Deposit" />
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Button fx:id="WithdrawInvestmentAccButton" mnemonicParsing="false" onAction="#handleWithdrawInvestmentAcc" text="Withdraw" />
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </HBox>
+                  <Separator layoutX="25.0" layoutY="407.0" prefWidth="200.0" />
+                  <VBox alignment="TOP_CENTER" layoutX="25.0" layoutY="208.0" prefHeight="25.6" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Label text="Interest Controls">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" />
+                     </padding>
+                  </VBox>
+                  <HBox alignment="CENTER" layoutX="25.0" layoutY="133.0" prefHeight="50.0" prefWidth="526.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="MonthlyInterestInvestmentAccButton" mnemonicParsing="false" onAction="#handleMonthlyInterestInvestmentAcc" text="Calculate Monthly Interest" />
+                        <Button fx:id="CreditInterestInvestmentAcc" mnemonicParsing="false" onAction="#handleCreditInterestInvestmentAcc" text="Credit Interest" />
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" />
+                     </padding>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <TextArea fx:id="resultArea4" editable="false" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

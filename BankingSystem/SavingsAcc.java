@@ -69,7 +69,7 @@ public class SavingsAcc extends BankAcc implements Interest {
             return;
         } else {
         subtractFromBalance(amount); //remove from balance
-        getTransactionHistory().add(new TransactionHistory(super.getaccountNo(), "Investment Account", "Withdraw", amount, 0, super.getBalance(), currentBalance));
+        getTransactionHistory().add(new TransactionHistory(super.getaccountNo(), "Savings Account", "Withdraw", amount, 0, super.getBalance(), currentBalance));
 
         this.lastWithdrawDate = tempTodaysDate;
         this.nextWithdrawDate = lastWithdrawDate.plusYears(2);

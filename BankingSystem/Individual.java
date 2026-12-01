@@ -254,6 +254,7 @@ public class Individual extends Customer {
     public void openChequeAcc(String accountNo, String branch) {
         if (getEmployment() == null) {
             System.out.println("Error: You must be employed to open this account.");
+            return;
         }
         if (chequeAcc == null) {
             this.chequeAcc = new ChequeAcc(accountNo, branch, this);
