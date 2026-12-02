@@ -3,8 +3,13 @@ package BankingSystem;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-import javafx.fxml.FXML;
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.stage.Stage;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 
@@ -120,11 +125,13 @@ public class IndividualRegistrationController {
       IndividualNextOfKinTab.setVisible(true);
    }
 
-   public void handleIndividualCancelIdentityDetails() {  //The Cancel button on the first page
+   @FXML
+   private void handleIndividualCancelIdentityDetails(ActionEvent event) {
       clearRegistrationForm();
-      showMessage("The registration form has been cleared.");
+      navigateToLogin(event);
    }
-
+   
+   
    //The next of kin page
    @FXML
    private void handleNextIndividualNextOfKin(ActionEvent event) {
@@ -292,6 +299,27 @@ public class IndividualRegistrationController {
 
       showMessage("Individual registration completed successfully!");
       clearRegistrationForm();
+      navigateToLogin(event);
+   }
+   
+   private void navigateToLogin(ActionEvent event) {
+      try {
+         FXMLLoader loader = new FXMLLoader(getClass().getResource("LoginView.fxml"));
+         Parent root = loader.load();
+      
+         LoginController controller = loader.getController();
+      
+         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+      
+         controller.setPrimaryStage(stage);
+         controller.setCustomerStorage(customerStorage);
+      
+         stage.getScene().setRoot(root);
+      
+      } catch (IOException e) {
+         showMessage("Unable to return to the login page.");
+         e.printStackTrace();
+      }
    }
    
 

@@ -2,10 +2,15 @@ package BankingSystem;
 
 import java.util.ArrayList;
 
+import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.stage.Stage;
 
 public class CompanyRegistrationController {
 
@@ -92,7 +97,7 @@ public class CompanyRegistrationController {
       companyYearlyTurnover = Double.parseDouble(CompanyYearlyTurnoverTextField.getText().trim());
 
       CompanyInformationTab.setVisible(false);
-      CompanyAddShareholderTab.setVisible(true);
+      CompanyShareholderPage.setVisible(true);
    }
 
    @FXML
@@ -239,12 +244,13 @@ public class CompanyRegistrationController {
       customerStorage.getCompanies().add(newCompany);
       showMessage("Company registration completed successfully.");
       clearRegistrationForm();
+      navigateToLogin(event);
    }
 
    @FXML
    private void handleCompanyInfoCancel(ActionEvent event) {
       clearRegistrationForm();
-      showMessage("Company registration details have been cleared.");
+      navigateToLogin(event);
    }
 
    private void clearNextOfKinFields() {
@@ -299,6 +305,26 @@ public class CompanyRegistrationController {
       CompanyShareholderNextOfKinTab.setVisible(false);
       CompanyAddShareholderTab.setVisible(false);
       CompanyPasswordRegistrationPage.setVisible(false);
+   }
+   
+   private void navigateToLogin(ActionEvent event) {
+      try {
+         FXMLLoader loader = new FXMLLoader(getClass().getResource("LoginView.fxml"));
+         Parent root = loader.load();
+      
+         LoginController controller = loader.getController();
+      
+         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+      
+         controller.setPrimaryStage(stage);
+         controller.setCustomerStorage(customerStorage);
+      
+         stage.getScene().setRoot(root);
+      
+      } catch (IOException e) {
+         showMessage("Unable to return to the login page.");
+         e.printStackTrace();
+      }
    }
 
    private void showMessage(String message) {
