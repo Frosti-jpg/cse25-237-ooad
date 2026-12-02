@@ -2,7 +2,6 @@ package BankingSystem;
 
 import java.util.ArrayList;
 
-
 public class Company extends Customer {
 
     private String companyId;

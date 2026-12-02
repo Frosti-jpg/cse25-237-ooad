@@ -4,29 +4,29 @@ import java.time.LocalDate;
 
 public class NextOfKin {
     
-    private int idNumber;
+    private String idNumber;
     private String forenames;
     private String lastname;
     private LocalDate dateOfBirth;
     private char gender;
-    private int phoneNumber;
+    private String phoneNumber;
     private String postalAddress;
     private String homeAddress;
     private String relationship;
 
     public NextOfKin() {
-        idNumber = 0;
+        idNumber = "";
         forenames = "";
         lastname = "";
         dateOfBirth = null;
         gender = ' ';
-        phoneNumber = 0;
+        phoneNumber = "";
         postalAddress = "";
         homeAddress = "";
         relationship = "";
     }
 
-    public NextOfKin(int idNumber, String forenames, String lastname, LocalDate dateOfBirth, char gender, int phoneNumber, String postalAddress, String homeAddress, String relationship) {
+    public NextOfKin(String idNumber, String forenames, String lastname, LocalDate dateOfBirth, char gender, String phoneNumber, String postalAddress, String homeAddress, String relationship) {
         this.idNumber = idNumber;
         this.forenames = forenames;
         this.lastname = lastname;
@@ -40,7 +40,7 @@ public class NextOfKin {
 
     //setters
 
-    public void setIdNumber(int idNumber) {
+    public void setIdNumber(String idNumber) {
         this.idNumber = idNumber;
     }
 
@@ -60,7 +60,7 @@ public class NextOfKin {
         this.gender = gender;
     }
 
-    public void setPhoneNumber(int phoneNumber) {
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 
@@ -79,7 +79,7 @@ public class NextOfKin {
 
     //getters
 
-    public int getIdNumber() {
+    public String getIdNumber() {
         return idNumber;
     }
 
@@ -99,7 +99,7 @@ public class NextOfKin {
         return gender;
     }
 
-    public int getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 

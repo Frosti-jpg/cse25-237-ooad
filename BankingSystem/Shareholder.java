@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Shareholder {
     
-    private int idNumber;
+    private String idNumber;
     private String forenames;
     private String lastname;
     private LocalDate dateOfBirth;
@@ -13,7 +13,7 @@ public class Shareholder {
     private String nationality;
     private char gender;
     private String eyeColour;
-    private int phoneNumber;
+    private String phoneNumber;
     private String postalAddress;
     private String homeAddress;
     private ArrayList<NextOfKin> nextOfKin;
@@ -21,7 +21,7 @@ public class Shareholder {
 
 
     public Shareholder() {
-        idNumber = 0;
+        idNumber = "";
         forenames = "";
         lastname = "";
         dateOfBirth = null;
@@ -29,14 +29,14 @@ public class Shareholder {
         nationality = "";
         gender = ' ';
         eyeColour = "";
-        phoneNumber = 0;
+        phoneNumber = "";
         postalAddress = "";
         homeAddress = "";
         nextOfKin = new ArrayList<>();
         company = null;
     }
 
-    public Shareholder(int idNumber, String forenames, String lastname, LocalDate dateOfBirth, String placeOfBirth, String nationality, char gender, String eyeColour, int phoneNumber, String postalAddress, String homeAddress, Company company) {
+    public Shareholder(String idNumber, String forenames, String lastname, LocalDate dateOfBirth, String placeOfBirth, String nationality, char gender, String eyeColour, String phoneNumber, String postalAddress, String homeAddress, Company company) {
         this.idNumber = idNumber;
         this.forenames = forenames;
         this.lastname = lastname;
@@ -54,7 +54,7 @@ public class Shareholder {
 
     //setters
 
-    public void setIdNumber(int idNumber) {
+    public void setIdNumber(String idNumber) {
         this.idNumber = idNumber;
     }
 
@@ -86,7 +86,7 @@ public class Shareholder {
         this.eyeColour = eyeColour;
     }
 
-    public void setPhoneNumber(int phoneNumber) {
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 
@@ -109,7 +109,7 @@ public class Shareholder {
 
     //getters
 
-    public int getIdNumber() {
+    public String getIdNumber() {
         return idNumber;
     }
 
@@ -149,7 +149,7 @@ public class Shareholder {
         return eyeColour;
     }
 
-    public int getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 
@@ -187,7 +187,7 @@ public class Shareholder {
                 ;
     }
 
-    public void addNextOfKin(int idNumber, String forenames, String lastname, LocalDate dateOfBirth, char gender, int phoneNumber, String postalAddress, String homeAddress, String relationship) {
+    public void addNextOfKin(String idNumber, String forenames, String lastname, LocalDate dateOfBirth, char gender, String phoneNumber, String postalAddress, String homeAddress, String relationship) {
         this.nextOfKin.add(new NextOfKin(idNumber, forenames, lastname, dateOfBirth, gender, phoneNumber, postalAddress, homeAddress, relationship));
     }
     

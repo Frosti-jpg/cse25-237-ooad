@@ -254,7 +254,6 @@ public class Individual extends Customer {
     public void openChequeAcc(String accountNo, String branch) {
         if (getEmployment() == null) {
             System.out.println("Error: You must be employed to open this account.");
-            return;
         }
         if (chequeAcc == null) {
             this.chequeAcc = new ChequeAcc(accountNo, branch, this);
@@ -266,7 +265,7 @@ public class Individual extends Customer {
 
     }
 
-    public void addNextOfKin(int idNumber, String forenames, String lastname, LocalDate dateOfBirth, char gender, int phoneNumber, String postalAddress, String homeAddress, String relationship) {
+    public void addNextOfKin(String idNumber, String forenames, String lastname, LocalDate dateOfBirth, char gender, String phoneNumber, String postalAddress, String homeAddress, String relationship) {
         this.nextOfKin.add(new NextOfKin(idNumber, forenames, lastname, dateOfBirth, gender, phoneNumber, postalAddress, homeAddress, relationship));
     }
     
