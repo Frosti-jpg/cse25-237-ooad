@@ -339,7 +339,7 @@ public class IndividualRegistrationController {
       individualID = "";
       individualForenames = "";
       individualLastname = "";
-      individualDateOfBirth = "";
+      individualDateOfBirth = null;
       individualPlaceOfBirth = "";
       individualNationality = "";
       individualGender = ' ';
